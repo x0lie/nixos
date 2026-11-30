@@ -51,17 +51,6 @@
         }
       ];
 
-      services.scx = {
-        enable = true;
-        # scheduler = "scx_lavd";
-        # extraArgs = [ "--performance" ];
-        scheduler = "scx_bpfland";
-        extraArgs = [
-          "-m"
-          "performance"
-        ];
-      };
-
       #################
       #   Hardware    #
       #################
