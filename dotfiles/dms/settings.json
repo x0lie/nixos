@@ -43,7 +43,14 @@
       "enabled": true,
       "position": 1,
       "screenPreferences": [
-        "all"
+        {
+          "name": "DP-3",
+          "model": "Acer XB241H"
+        },
+        {
+          "name": "HDMI-A-1",
+          "model": "LG TV"
+        }
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [

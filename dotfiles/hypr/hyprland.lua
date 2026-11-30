@@ -4,7 +4,7 @@
 
 hl.on("hyprland.start", function()
   hl.exec_cmd(
-    [[xrandr --output "$(hyprctl monitors -j | jq -r '.[] | select(.description=="Samsung Electric Company LC27G7xT H4ZT400384") | .name')" --primary]]
+    [[xrandr --output "$(hyprctl monitors -j | jq -r '.[] | select(.description=="Microstep MAG 272Q X50 0x01010101") | .name')" --primary]]
   )
 end)
 
@@ -37,7 +37,7 @@ hl.config({
     },
   },
   render = {
-    direct_scanout = 2,
+    direct_scanout = 0, -- SDR windows fail to tone-map with direct_scanout
     cm_auto_hdr = 0,
   },
   xwayland = {
@@ -124,7 +124,7 @@ local GAME_WS_IDLE_NAME = "game"
 hl.workspace_rule({
   workspace    = tostring(GAME_WS),
   default_name = GAME_WS_IDLE_NAME,
-  monitor      = "desc:Samsung Electric Company LC27G7xT H4ZT400384",
+  monitor      = "desc:Microstep MAG 272Q X50 0x01010101",
   gaps_in = 0, gaps_out = 0, no_border = true, no_rounding = true,
 })
 

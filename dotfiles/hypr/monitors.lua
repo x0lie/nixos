@@ -1,3 +1,18 @@
+--MSI
+hl.monitor({
+  output            = "desc:Microstep MAG 272Q X50 0x01010101",
+  mode              = "2560x1440@480",
+  position          = "0x0",
+  scale             = 1,
+  vrr               = 0,
+  cm                = "hdr",
+  bitdepth          = 10,
+  sdr_min_luminance = 0.005,
+  sdr_max_luminance = 203,
+  sdrbrightness     = 1.35,
+  sdrsaturation     = 1.05,
+})
+
 --Samsung
 hl.monitor({
   output   = "desc:Samsung Electric Company LC27G7xT H4ZT400384",
@@ -36,6 +51,6 @@ hl.monitor({
 
 hl.config({
   cursor = {
-    default_monitor = "desc:Samsung Electric Company LC27G7xT H4ZT400384",
+    default_monitor = "desc:Microstep MAG 272Q X50 0x01010101",
   },
 })

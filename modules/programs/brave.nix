@@ -43,6 +43,7 @@
       programs.brave-origin = {
         enable = true;
         extensions = [ "nngceckbapebfimnlniiiahkandclblb" ]; # Bitwarden
+        commandLineArgs = [ "--disable-features=WaylandWpColorManagerV1" ]; # For SDR brightness controls to work
       };
     };
 }
