@@ -220,5 +220,7 @@
   ],
   "dmsWindowsFloatingSeeded": [
     "hyprland"
-  ]
+  ],
+  "acMonitorTimeout": 300,
+  "acSuspendTimeout": 1200
 }
