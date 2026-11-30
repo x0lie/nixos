@@ -25,7 +25,7 @@
         nerd-fonts.jetbrains-mono
         openbao
         pinta
-        plex-desktop
+        plezy
         qtengine
         sops
         spotify
