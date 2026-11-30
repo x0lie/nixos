@@ -17,6 +17,7 @@
         gh
         git
         jq
+        p7zip
         tcpdump
         tree
         wget
