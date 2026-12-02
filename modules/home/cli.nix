@@ -11,7 +11,6 @@
     {
       imports = [ inputs.nix-index-database.homeModules.default ];
       home.packages = with pkgs; [
-        direnv
         dnsutils
         fastfetch
         gh
@@ -36,6 +35,8 @@
           dcd = "docker compose down";
         };
       };
+
+      programs.direnv.enable = true;
 
       programs.starship = {
         enable = true;
