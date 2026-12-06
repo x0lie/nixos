@@ -23,6 +23,8 @@
           home.homeDirectory = "/home/x0lie";
           home.stateVersion = "26.05";
 
+          services.ssh-agent.enable = true;
+
           programs.fish.shellAliases.hms = "home-manager switch --flake ~/Projects/nixos";
 
           # The user timer needs `loginctl enable-linger x0lie` to run without a session
