@@ -42,7 +42,10 @@
     {
       programs.brave-origin = {
         enable = true;
-        extensions = [ "nngceckbapebfimnlniiiahkandclblb" ]; # Bitwarden
+        extensions = [
+          "nngceckbapebfimnlniiiahkandclblb" # Bitwarden
+          "gebbhagfogifgggkldgodflihgfeippi" # Return YouTube Dislike
+        ];
         commandLineArgs = [ "--disable-features=WaylandWpColorManagerV1" ]; # For SDR brightness controls to work
       };
     };
