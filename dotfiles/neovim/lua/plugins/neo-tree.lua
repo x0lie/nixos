@@ -44,6 +44,11 @@ return {
     })
   end,
   opts = {
+    window = {
+      mappings = {
+        ["P"] = { "toggle_preview", config = { use_float = false } },
+      },
+    },
     filesystem = {
       follow_current_file = { enabled = true },
       hijack_netrw_behavior = "open_default",
