@@ -16,6 +16,16 @@ hl.bind("SUPER + L", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + K", hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + J", hl.dsp.focus({ direction = "down" }))
 
+hl.bind("SUPER + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind("SUPER + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind("SUPER + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind("SUPER + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
+
+hl.bind("SUPER + CTRL + H", hl.dsp.window.swap({ direction = "left" }))
+hl.bind("SUPER + CTRL + L", hl.dsp.window.swap({ direction = "right" }))
+hl.bind("SUPER + CTRL + K", hl.dsp.window.swap({ direction = "up" }))
+hl.bind("SUPER + CTRL + J", hl.dsp.window.swap({ direction = "down" }))
+
 -- Shortcuts --
 
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
