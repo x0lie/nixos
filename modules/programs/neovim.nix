@@ -24,6 +24,7 @@
         nixfmt
         prettier
         ripgrep
+        ruff
         stylua
         tree-sitter
         wl-clipboard
