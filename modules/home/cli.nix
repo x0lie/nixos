@@ -17,6 +17,7 @@
         git
         jq
         p7zip
+        python3
         tcpdump
         tree
         wget
