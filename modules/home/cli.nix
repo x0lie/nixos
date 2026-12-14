@@ -50,9 +50,6 @@
       };
       programs.nix-index-database.comma.enable = true;
 
-      home.file."Projects/.editorconfig".source =
-        config.lib.file.mkOutOfStoreSymlink "${configDir}/dotfiles/editorconfig";
-
       xdg.configFile."starship.toml".source =
         config.lib.file.mkOutOfStoreSymlink "${configDir}/dotfiles/starship/starship.toml";
     };
