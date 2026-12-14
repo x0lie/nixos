@@ -24,6 +24,11 @@
           home.stateVersion = "26.05";
 
           services.ssh-agent.enable = true;
+          programs.ssh = {
+            enable = true;
+            enableDefaultConfig = false;
+            settings."*".AddKeysToAgent = "yes";
+          };
 
           programs.fish.shellAliases = {
             hms = "home-manager switch --flake ~/Projects/nixos";
