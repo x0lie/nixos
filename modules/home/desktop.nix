@@ -17,6 +17,7 @@
         claude-code
         efibootmgr
         fluxcd
+        freecad
         go-task
         grimblast
         hyprpicker
