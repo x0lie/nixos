@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.homeModules.desktop =
     {
@@ -9,6 +9,8 @@
     }:
 
     {
+      imports = [ inputs.nixcord.homeModules.nixcord ];
+
       home.packages = with pkgs; [
         adw-gtk3
         awscli2
@@ -79,6 +81,15 @@
       };
 
       programs.go.enable = true;
+
+      programs.nixcord = {
+        enable = true;
+        discord.enable = false;
+        discord.phoenix = {
+          enable = true;
+          patch.enable = true;
+        };
+      };
 
       home.pointerCursor = {
         enable = true;
