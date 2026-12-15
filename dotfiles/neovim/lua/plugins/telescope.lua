@@ -16,7 +16,18 @@ return {
   },
   config = function()
     local telescope = require("telescope")
-    telescope.setup({})
+    telescope.setup({
+      -- Include dotfiles (.github/, .envrc, ...) but still honor .gitignore
+      -- and skip the .git directory itself.
+      pickers = {
+        find_files = {
+          find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" },
+        },
+        live_grep = {
+          additional_args = { "--hidden", "--glob", "!**/.git/*" },
+        },
+      },
+    })
     pcall(telescope.load_extension, "fzf")
   end,
 }
