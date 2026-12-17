@@ -172,6 +172,7 @@ require("monitors")
 require("devices")
 require("config")
 require("binds")
+require("mixer")
 
 -- DMS Include Configs
 -- require("dms.binds")
