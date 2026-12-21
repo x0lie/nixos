@@ -17,7 +17,13 @@ return {
     },
     styles = {
       conditionals = {}
-    }
+    },
+    custom_highlights = function(colors)
+      return {
+        -- Functions/methods passed as values rather than called (see lsp.lua)
+        FunctionValue = { fg = colors.blue, italic = true, underline = true },
+      }
+    end,
   },
   config = function(_, opts)
     require("catppuccin").setup(opts)

@@ -35,6 +35,37 @@ return {
       end,
     })
 
+    -- Semantic tokens mark a function/method the same whether it's called or
+    -- passed as a value.
+    -- Ask treesitter whether the token is actually being called; if not,
+    -- highlight it as FunctionValue (defined in colorscheme.lua).
+    local declarations = { function_declaration = true, method_declaration = true, method_elem = true }
+    vim.api.nvim_create_autocmd("LspTokenUpdate", {
+      callback = function(args)
+        local token = args.data.token
+        if (token.type ~= "function" and token.type ~= "method") or token.modifiers.definition then
+          return
+        end
+        local ok, node = pcall(vim.treesitter.get_node, { bufnr = args.buf, pos = { token.line, token.start_col } })
+        if not ok or not node then
+          return
+        end
+        -- For `a.b.Method`, look at the whole selector expression, not just `Method`
+        local expr, parent = node, node:parent()
+        if parent and parent:type() == "selector_expression" then
+          expr, parent = parent, parent:parent()
+        end
+        if not parent or declarations[parent:type()] then
+          return
+        end
+        local callee = parent:type() == "call_expression" and parent:field("function")[1]
+        if callee and callee:id() == expr:id() then
+          return
+        end
+        vim.lsp.semantic_tokens.highlight_token(token, args.buf, args.data.client_id, "FunctionValue")
+      end,
+    })
+
     local capabilities = require("blink.cmp").get_lsp_capabilities()
 
     -- Add more servers here as needed
