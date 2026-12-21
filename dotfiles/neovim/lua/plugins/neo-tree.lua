@@ -23,6 +23,18 @@ return {
       end,
     })
 
+    -- neo-tree only re-reads git status when a file is written, so staging
+    -- (gitsigns hunk actions, lazygit) leaves the tree stale. Refresh after
+    -- gitsigns changes the index and when a terminal (lazygit) closes or is left.
+    local git_refresh = vim.api.nvim_create_augroup("NeoTreeGitRefresh", { clear = true })
+    local function refresh_git()
+      if package.loaded["neo-tree"] then
+        require("neo-tree.events").fire_event("git_event")
+      end
+    end
+    vim.api.nvim_create_autocmd("User", { group = git_refresh, pattern = "GitSignsChanged", callback = refresh_git })
+    vim.api.nvim_create_autocmd({ "TermClose", "TermLeave" }, { group = git_refresh, callback = refresh_git })
+
     -- Auto-quit when only neo-tree remains
     vim.api.nvim_create_autocmd("QuitPre", {
       group = vim.api.nvim_create_augroup("NeoTreeQuitWithLastWindow", { clear = true }),
