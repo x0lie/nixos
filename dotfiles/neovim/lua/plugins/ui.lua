@@ -19,6 +19,11 @@ return {
   },
 
   {
+    "brenoprata10/nvim-highlight-colors",
+    opts = {},
+  },
+
+  {
     "folke/which-key.nvim",
     event = "VeryLazy",
     opts = {
