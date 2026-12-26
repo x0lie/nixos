@@ -1,8 +1,10 @@
-{ ... }:
+{ self, ... }:
 {
   flake.nixosModules.pc =
     { config, pkgs, ... }:
     {
+      imports = [ self.nixosModules.base ];
+
       #################
       # Boot / Kernel #
       #################

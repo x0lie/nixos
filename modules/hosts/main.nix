@@ -27,8 +27,6 @@
         };
       }
       self.nixosModules.pc
-      self.nixosModules.base
-      self.nixosModules.users
       self.nixosModules.docker
       self.nixosModules.ssh-server
       self.nixosModules.ssh-client

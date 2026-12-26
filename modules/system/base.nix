@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.nixosModules.base =
-    { ... }:
+    { pkgs, ... }:
     {
       nix.settings.experimental-features = [
         "nix-command"
@@ -27,5 +27,13 @@
         clean.extraArgs = "--keep 8 --keep-since 5d";
       };
       programs.mtr.enable = true;
+
+      programs.fish.enable = true;
+
+      users.users.x0lie = {
+        isNormalUser = true;
+        extraGroups = [ "wheel" ];
+        shell = pkgs.fish;
+      };
     };
 }
