@@ -9,7 +9,12 @@ in
 
   config.hosts = {
     nas = "192.168.1.2";
+    kube-vip = "192.168.1.10";
+    kube01 = "192.168.1.11";
+    kube02 = "192.168.1.12";
+    kube03 = "192.168.1.13";
     main = "192.168.1.100";
+    laptop = "192.168.1.101";
   };
 
   # Resolves host names into addresses; creates ip = [ name ] for each host
