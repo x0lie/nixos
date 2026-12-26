@@ -1,0 +1,19 @@
+{ ... }:
+{
+  flake.nixosModules.zfs =
+    { config, ... }:
+    {
+      boot.supportedFilesystems = [ "zfs" ];
+      boot.zfs.devNodes = "/dev/disk/by-partuuid";
+      boot.zfs.forceImportRoot = false;
+
+      services.zfs.autoScrub = {
+        enable = true;
+        interval = "monthly";
+      };
+
+      # Signals when zvols are ready so consumers (VMs) can wait for them. ZFS ships
+      # this service, but it always says ready unless it has this in its PATH.
+      systemd.services.zfs-volume-wait.path = [ config.boot.zfs.package ];
+    };
+}
