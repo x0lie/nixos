@@ -12,9 +12,6 @@
       boot.kernelPackages = pkgs.linuxPackages_7_3;
       boot.kernelModules = [ "ntsync" ];
 
-      boot.loader.efi.canTouchEfiVariables = true;
-      boot.loader.timeout = 2;
-
       boot.loader.limine = {
         enable = true;
         maxGenerations = 8;

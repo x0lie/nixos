@@ -17,6 +17,9 @@
       boot.kernel.sysctl."net.core.default_qdisc" = "fq";
       boot.kernel.sysctl."net.ipv4.tcp_congestion_control" = "bbr";
 
+      boot.loader.efi.canTouchEfiVariables = true;
+      boot.loader.timeout = 2;
+
       services.resolved.enable = true;
 
       programs.nh = {
