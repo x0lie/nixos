@@ -12,7 +12,19 @@ in
     system = "x86_64-linux";
     modules = [
       ../../hardware-configurations/nas.nix
+      self.nixosModules.home-manager
+      self.nixosModules.nfs-server
+      self.nixosModules.openbao
+      self.nixosModules.server
+      self.nixosModules.ssh-server
+      self.nixosModules.vms
+      self.nixosModules.zfs
       {
+        home-manager.users.x0lie.imports = [
+          self.homeModules.cli
+          self.homeModules.neovim
+        ];
+
         # Reflects original install; do not change:
         system.stateVersion = "27.05";
 
@@ -105,19 +117,6 @@ in
             ];
           };
         };
-      }
-      self.nixosModules.home-manager
-      self.nixosModules.nfs-server
-      self.nixosModules.openbao
-      self.nixosModules.server
-      self.nixosModules.ssh-server
-      self.nixosModules.vms
-      self.nixosModules.zfs
-      {
-        home-manager.users.x0lie.imports = [
-          self.homeModules.cli
-          self.homeModules.neovim
-        ];
       }
     ];
   };
