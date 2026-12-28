@@ -5,10 +5,6 @@
     {
       imports = [ self.nixosModules.base ];
 
-      #################
-      # Boot / Kernel #
-      #################
-
       boot.kernelPackages = pkgs.linuxPackages_7_3;
       boot.kernelModules = [ "ntsync" ];
 
@@ -50,31 +46,11 @@
         }
       ];
 
-      #################
-      #   Hardware    #
-      #################
-
       hardware.graphics.enable = true;
       hardware.bluetooth.enable = true;
 
-      #################
-      #  Networking   #
-      #################
-
       networking.firewall.checkReversePath = "loose";
       networking.networkmanager.enable = true;
-
-      # Open ports in the firewall.
-      # networking.firewall.allowedTCPPorts = [ ... ];
-      # networking.firewall.allowedUDPPorts = [ ... ];
-
-      # Configure network proxy if necessary
-      # networking.proxy.default = "http://user:password@proxy:port/";
-      # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-      #################
-      #    Config     #
-      #################
 
       environment.sessionVariables = {
       };
@@ -89,10 +65,6 @@
         "networkmanager"
         "input"
       ];
-
-      #################
-      #   Services    #
-      #################
 
       services.accounts-daemon.enable = true;
       services.power-profiles-daemon.enable = true;
