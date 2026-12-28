@@ -5,39 +5,39 @@
     {
       imports = [ self.nixosModules.base ];
 
-      boot.kernelPackages = pkgs.linuxPackages_7_3;
-      boot.kernelModules = [ "ntsync" ];
+      boot = {
+        kernelPackages = pkgs.linuxPackages_7_3;
 
-      boot.loader.limine = {
-        enable = true;
-        maxGenerations = 8;
-        efiInstallAsRemovable = true;
+        kernelModules = [ "ntsync" ];
+        kernelParams = [ "preempt=full" ];
+        kernel.sysctl."vm.swappiness" = 100;
 
-        style = {
-          # Catppuccin Mocha
-          wallpapers = [ ../../assets/limine-wallpaper.png ];
-          wallpaperStyle = "stretched";
-          backdrop = "1E1E2E"; # base
+        loader.limine = {
+          enable = true;
+          maxGenerations = 8;
+          efiInstallAsRemovable = true;
 
-          interface = {
-            branding = config.networking.hostName;
-            brandingColor = "CBA6F7"; # mauve
-            helpColor = "A6E3A1"; # green
-            helpColorBright = "94E2D5"; # teal
-          };
-
-          graphicalTerminal = {
-            foreground = "CDD6F4"; # text
-            brightForeground = "CDD6F4"; # text
-            palette = "45475A;F38BA8;A6E3A1;F9E2AF;89B4FA;F5C2E7;94E2D5;BAC2DE";
-            brightPalette = "585B70;F38BA8;A6E3A1;F9E2AF;89B4FA;F5C2E7;94E2D5;A6ADC8";
+          style = {
+            # Catppuccin Mocha
+            wallpapers = [ ../../assets/limine-wallpaper.png ];
+            wallpaperStyle = "stretched";
+            backdrop = "1E1E2E"; # base
+            interface = {
+              branding = config.networking.hostName;
+              brandingColor = "CBA6F7"; # mauve
+              helpColor = "A6E3A1"; # green
+              helpColorBright = "94E2D5"; # teal
+            };
+            graphicalTerminal = {
+              foreground = "CDD6F4"; # text
+              brightForeground = "CDD6F4"; # text
+              palette = "45475A;F38BA8;A6E3A1;F9E2AF;89B4FA;F5C2E7;94E2D5;BAC2DE";
+              brightPalette = "585B70;F38BA8;A6E3A1;F9E2AF;89B4FA;F5C2E7;94E2D5;A6ADC8";
+            };
           };
         };
       };
 
-      boot.kernelParams = [ "preempt=full" ];
-
-      boot.kernel.sysctl."vm.swappiness" = 100;
       swapDevices = [
         {
           device = "/swapfile";
@@ -46,19 +46,20 @@
         }
       ];
 
-      hardware.graphics.enable = true;
-      hardware.bluetooth.enable = true;
-
-      networking.firewall.checkReversePath = "loose";
-      networking.networkmanager.enable = true;
-
-      environment.sessionVariables = {
-      };
-
       zramSwap = {
         enable = true;
         memoryPercent = 50;
         priority = 100;
+      };
+
+      hardware = {
+        graphics.enable = true;
+        bluetooth.enable = true;
+      };
+
+      networking = {
+        firewall.checkReversePath = "loose";
+        networkmanager.enable = true;
       };
 
       users.users.x0lie.extraGroups = [
@@ -66,27 +67,31 @@
         "input"
       ];
 
-      services.accounts-daemon.enable = true;
-      services.power-profiles-daemon.enable = true;
-      services.upower.enable = true;
+      services = {
+        accounts-daemon.enable = true;
+        avahi = {
+          enable = true;
+          nssmdns4 = true;
+          openFirewall = true;
+        };
+        oo7.enable = true;
+        pipewire = {
+          enable = true;
+          pulse.enable = true;
+        };
+        power-profiles-daemon.enable = true;
+        printing.enable = true;
+        upower.enable = true;
+      };
+
       security.polkit = {
         enable = true;
         enablePkexecWrapper = true;
       };
-      services.oo7.enable = true;
-      services.printing.enable = true;
-      services.avahi = {
-        enable = true;
-        nssmdns4 = true;
-        openFirewall = true;
-      };
-      services.pipewire = {
-        enable = true;
-        pulse.enable = true;
-      };
 
-      programs.firefox.enable = true;
-
-      programs.kdeconnect.enable = true;
+      programs = {
+        firefox.enable = true;
+        kdeconnect.enable = true;
+      };
     };
 }
