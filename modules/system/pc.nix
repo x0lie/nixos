@@ -88,10 +88,5 @@
         enable = true;
         enablePkexecWrapper = true;
       };
-
-      programs = {
-        firefox.enable = true;
-        kdeconnect.enable = true;
-      };
     };
 }
