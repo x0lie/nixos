@@ -1,8 +1,10 @@
-{ ... }:
+{ self, ... }:
 {
   flake.nixosModules.base =
     { pkgs, ... }:
     {
+      imports = [ self.nixosModules.hosts ];
+
       nix.settings.experimental-features = [
         "nix-command"
         "flakes"
