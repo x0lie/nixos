@@ -6,7 +6,7 @@
       imports = [ self.nixosModules.base ];
 
       boot = {
-        kernelPackages = pkgs.linuxPackages_7_3;
+        kernelPackages = pkgs.linuxPackages_7_4;
 
         kernelModules = [ "ntsync" ];
         kernelParams = [ "preempt=full" ];
