@@ -16,6 +16,7 @@ in
     kube03 = "192.168.1.13";
     main = "192.168.1.100";
     laptop = "192.168.1.101";
+    garage = "192.168.1.102";
   };
 
   # Resolves host names into addresses; creates ip = [ name ] for each host

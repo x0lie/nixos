@@ -56,6 +56,7 @@ in
             (export home opts [
               hosts.main
               hosts.laptop
+              hosts.garage
             ])
             (export appdata (squash k8s k8s) (kube ++ [ hosts.main ]))
             (export media (squash k8s k8s) (kube ++ [ hosts.main ]))
