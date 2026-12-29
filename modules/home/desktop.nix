@@ -36,6 +36,7 @@
         talosctl
         terraform
         vesktop
+        virt-manager
         vlc
         wireguard-tools
         wpsoffice
@@ -68,6 +69,11 @@
         gtk.enable = true;
         x11.enable = true;
         hyprcursor.enable = true;
+      };
+
+      dconf.settings."org/virt-manager/virt-manager/connections" = {
+        uris = [ "qemu+ssh://x0lie@nas/system" ];
+        autoconnect = [ "qemu+ssh://x0lie@nas/system" ];
       };
 
       home.file.".config/kitty".source =
