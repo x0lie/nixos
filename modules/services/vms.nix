@@ -169,7 +169,7 @@
             </interface>
             ${lib.concatMapStrings hostdevXml vm.pciDevices}
             <graphics type='spice' autoport='yes' listen='127.0.0.1'/>
-            <video><model type='qxl'/></video>
+            <video><model type='bochs'/></video>
             <input type='tablet' bus='usb'/>
             <serial type='pty'/>
             <channel type='unix'><target type='virtio' name='org.qemu.guest_agent.0'/></channel>
