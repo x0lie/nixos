@@ -172,6 +172,7 @@
             <video><model type='qxl'/></video>
             <input type='tablet' bus='usb'/>
             <serial type='pty'/>
+            <channel type='unix'><target type='virtio' name='org.qemu.guest_agent.0'/></channel>
           </devices>
         </domain>
       '';
