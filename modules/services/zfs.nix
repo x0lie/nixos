@@ -3,9 +3,13 @@
   flake.nixosModules.zfs =
     { config, ... }:
     {
-      boot.supportedFilesystems = [ "zfs" ];
-      boot.zfs.devNodes = "/dev/disk/by-partuuid";
-      boot.zfs.forceImportRoot = false;
+      boot = {
+        supportedFilesystems = [ "zfs" ];
+        zfs = {
+          devNodes = "/dev/disk/by-partuuid";
+          forceImportRoot = false;
+        };
+      };
 
       services.zfs = {
         autoScrub = {
