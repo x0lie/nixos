@@ -16,24 +16,16 @@
         awscli2
         claude-code
         efibootmgr
-        fluxcd
         freecad
-        go-task
         grimblast
         hyprpicker
         kitty
-        kubecolor
-        kubectl
         nemo
         nerd-fonts.jetbrains-mono
-        openbao
         pinta
         plezy
         qtengine
-        sops
         spotify
-        talhelper
-        talosctl
         terraform
         vesktop
         virt-manager
