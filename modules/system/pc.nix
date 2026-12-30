@@ -85,6 +85,23 @@
         upower.enable = true;
       };
 
+      # smartd checks drives at boot, when nobody is logged in to see its popup.
+      systemd.user.services.smartd-login-check = {
+        description = "Show drive problems found before login";
+        wantedBy = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        path = [ pkgs.libnotify ];
+        serviceConfig = {
+          Type = "oneshot";
+          Restart = "on-failure";
+          RestartSec = 5;
+        };
+        script = ''
+          problems=$(journalctl --boot --unit smartd --priority crit --output cat --lines 5)
+          [ -z "$problems" ] || notify-send --urgency critical "Drive problem" "$problems"
+        '';
+      };
+
       security.polkit = {
         enable = true;
         enablePkexecWrapper = true;
