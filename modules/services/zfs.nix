@@ -7,9 +7,12 @@
       boot.zfs.devNodes = "/dev/disk/by-partuuid";
       boot.zfs.forceImportRoot = false;
 
-      services.zfs.autoScrub = {
-        enable = true;
-        interval = "monthly";
+      services.zfs = {
+        autoScrub = {
+          enable = true;
+          interval = "monthly";
+        };
+        trim.interval = "daily";
       };
 
       # Signals when zvols are ready so consumers (VMs) can wait for them. ZFS ships
