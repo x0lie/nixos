@@ -81,6 +81,7 @@
         };
         power-profiles-daemon.enable = true;
         printing.enable = true;
+        smartd.notifications.systembus-notify.enable = true;
         upower.enable = true;
       };
 

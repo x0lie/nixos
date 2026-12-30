@@ -3,7 +3,10 @@
   flake.nixosModules.base =
     { pkgs, ... }:
     {
-      imports = [ self.nixosModules.hosts ];
+      imports = [
+        self.nixosModules.hosts
+        self.nixosModules.monitoring
+      ];
 
       nix.settings = {
         experimental-features = [
