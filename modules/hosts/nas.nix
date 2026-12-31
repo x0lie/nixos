@@ -12,6 +12,7 @@ in
     system = "x86_64-linux";
     modules = [
       ../../hardware-configurations/nas.nix
+      self.nixosModules.alerts
       self.nixosModules.home-manager
       self.nixosModules.nfs-server
       self.nixosModules.openbao
