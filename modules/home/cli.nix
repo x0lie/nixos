@@ -18,6 +18,7 @@
         jq
         p7zip
         python3
+        sops
         tcpdump
         tree
         wget

@@ -1,0 +1,13 @@
+---
+keys:
+  - &x0lie age1ndlatg4w03p5janqktvknd5wzctu2qdj7ep9kqkq0zl4fmevnu7szjxzeg
+  - &nas age1vwaxel8zapfed7045dl2re7tkxevtt0m6xvfumtp664wwmqx9ffqnvr5nw
+creation_rules:
+  - path_regex: secrets/nas\.yaml$
+    key_groups:
+      - age:
+          - *x0lie
+          - *nas
+stores:
+  yaml:
+    indent: 2

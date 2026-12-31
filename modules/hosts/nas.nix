@@ -16,6 +16,7 @@ in
       self.nixosModules.nfs-server
       self.nixosModules.openbao
       self.nixosModules.server
+      self.nixosModules.sops
       self.nixosModules.ssh-server
       self.nixosModules.vms
       self.nixosModules.zfs
