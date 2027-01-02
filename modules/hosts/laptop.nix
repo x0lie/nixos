@@ -7,6 +7,7 @@
       self.nixosModules.brave
       self.nixosModules.brightness
       self.nixosModules.docker
+      self.nixosModules.encryption
       self.nixosModules.home-manager
       self.nixosModules.hyprland
       self.nixosModules.nfs-client
